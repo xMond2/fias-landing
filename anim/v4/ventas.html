@@ -42,6 +42,9 @@ table.pl td .cel.foco{background:#fffdf2;box-shadow:inset 0 0 0 2px rgba(239,150
 #mBus{left:60px;top:30px;width:980px;height:540px;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;border:1px solid rgba(39,76,136,.10)}
 #mBus .bh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #edf4fa}
 #mBus .bh b{font-size:20px;font-weight:900;color:#214172}
+#mBus .bt thead th{text-transform:uppercase;font-size:10.5px;letter-spacing:.05em}
+.pst{display:inline-block;min-width:34px;padding:2px 9px;border-radius:999px;font-weight:800;font-size:11.5px}.pst.v{background:#dcfce7;color:#15803d}.pst.a{background:#fef3c7;color:#b45309}.pst.r{background:#fee2e2;color:#b91c1c}
+.bleg{font-size:11px;color:#64748b;margin-top:4px;display:flex;align-items:center;gap:5px}.bleg i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:6px}.bleg i.v{background:#22a04a}.bleg i.a{background:#e0a12a}.bleg i.r{background:#dc2626}
 #mBus .bh span{width:34px;height:34px;border-radius:50%;background:#eef5fb;color:#2a4d85;display:flex;align-items:center;justify-content:center;font-size:12px}
 #mBus .bc{flex:1;min-height:0;padding:16px 18px 10px;display:flex;flex-direction:column}
 #iBus{position:relative;width:480px;height:42px;border:1.5px solid #2563eb;border-radius:12px;background:#f7faff;padding:0 14px 0 40px;display:flex;align-items:center;font-size:13.5px;color:var(--txt)}
@@ -171,13 +174,14 @@ table.cp tr.vac td{height:70px;border:0}
         <div class="bc">
           <div id="iBus" class="ph"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span id="tBus"></span></div>
           <div class="tw" id="tw">
-            <table class="bt"><colgroup><col style="width:74px"><col style="width:92px"><col><col style="width:150px"><col style="width:70px"><col style="width:90px"></colgroup>
+            <table class="bt"><colgroup><col style="width:74px"><col style="width:92px"><col><col style="width:140px"><col style="width:64px"><col style="width:112px"></colgroup>
               <thead><tr><th>Código</th><th>Cód. prov.</th><th>Nombre</th><th>Proveedor</th><th>Stock</th><th>Precio</th></tr></thead>
               <tbody id="bFilas"></tbody>
             </table>
             <div id="pkF"></div><div id="pkB"></div>
           </div>
           <div id="bMsg"></div>
+          <div class="bleg">Stock: <i class="v"></i> hay <i class="a"></i> está pedido <i class="r"></i> sin stock o bajo el mínimo</div>
         </div>
         <div class="bf"><div class="btn" id="bBusC">Cerrar</div></div>
       </div>
@@ -263,7 +267,7 @@ table.cp tr.vac td{height:70px;border:0}
 <script src="motor.js"></script><script src="escenas.js"></script>
 <script>
 // Datos ficticios (BASE, sección F). Formato de la planilla del programa: «$14210.00»
-const R = [["1001", "Martillo carpintero 27 mm mango fibra", 14210, 13], ["1012", "Cinta aisladora 20 m negra", 1760, 75]];
+const R = [["7791234501018", "Martillo carpintero 27 mm mango fibra", 14210, 13], ["1012", "Cinta aisladora 20 m negra", 1760, 75]];
 const f2 = n => "$" + n.toFixed(2);
 $("cuerpo").innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i =>
   `<tr><td class="cod"><div class="cel" id="co${i}"></div></td><td class="cod"><div class="cel" id="ca${i}"></div></td><td id="de${i}"></td><td id="pr${i}"></td><td id="st${i}"></td><td id="to${i}"></td><td><div class="ico-dev">↩</div></td><td><div class="ico-del">✖</div></td></tr>`).join("");
@@ -272,7 +276,9 @@ const TODOS = [["1007", "", "Amoladora angular 115 mm 850 W", "Distribuidora Nor
   ["1012", "DN-1012", "Cinta aisladora 20 m negra", "Distribuidora Norte", 75, 1760], ["1004", "FS-104", "Cinta métrica 5 m x 19 mm", "Ferrosur", 24, 6450],
   ["1002", "FS-102", "Destornillador Phillips PH2 x 100 mm", "Ferrosur", 28, 3900], ["1008", "DN-1008", "Disco de corte metal 115 x 1 mm", "Distribuidora Norte", 115, 1330],
   ["1018", "", "Esmalte sintético negro 1 L", "Pinturas del Centro", 13, 16100], ["1014", "DN-1014", "Lámpara LED 12 W luz fría", "Distribuidora Norte", 56, 2560]];
-const filaB = r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5].toFixed(2)}</td></tr>`;
+// 6.1.2: el stock va en una pastilla de color (verde hay · amarillo está pedido · rojo sin stock o bajo el mínimo)
+const pst = n => `<span class="pst ${n <= 3 ? "r" : n <= 6 ? "a" : "v"}">${n}</span>`;
+const filaB = r => `<tr><td><b>${r[0]}</b></td><td>${r[1] || "—"}</td><td>${r[2]}</td><td>${r[3]}</td><td>${pst(r[4])}</td><td><b>$ ${r[5].toLocaleString("es-AR")},00</b></td></tr>`;
 const LISTA_A = TODOS.map(filaB).join(""), LISTA_B = TODOS.slice(2, 4).map(filaB).join("");
 
 const DUR = 23800, FOTO = 14600;
@@ -282,7 +288,7 @@ const CAMINO = [[0, 640, 360]];
 const CLICS = [];
 const VIS = [99999, 99999]; // Esta se hace toda con el teclado: no hay cursor
 const SUBS = [
-  [3300, 4950, "Código y cantidad, con <em>Enter</em>"],
+  [3300, 4950, "<em>Escaneás</em> el código de barras"],
   [5050, 8050, "¿No sabés el código? <em>F7</em> y lo buscás"],
   [8650, 10500, "<em>F2</em> y elegís el medio de pago"],
   [10600, 12100, "<em>Enter</em> y la venta queda registrada"],
@@ -319,7 +325,7 @@ function ESCENA(t) {
   const limpio = t >= 12150;
   const ll1 = t >= 4050 && !limpio, ll2 = t >= 7150 && !limpio, q1 = t >= 4450 ? 2 : 1;
   const filas = [
-    [ll1, limpio ? "" : tipeo("1001", t, 3500, 3850) + caret(t, 3450, 3990), q1, eo(p(t, 4050, 4300))],
+    [ll1, limpio ? "" : tipeo("7791234501018", t, 3500, 3700) + caret(t, 3450, 3990), q1, eo(p(t, 4050, 4300))],
     [ll2, ll2 ? "1012" : "", 1, eo(p(t, 7150, 7400))]];
   filas.forEach(([ll, cod, q, k], i) => {
     const [, d, pu, st] = R[i];

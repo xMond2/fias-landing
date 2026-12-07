@@ -148,6 +148,13 @@ table.rev th:nth-child(1),table.rev td:nth-child(1){border-right:none;padding:0 
 #mRev .mpie .btn.pri{background:#2563eb;border-color:#2563eb}
 /* Éxito */
 #mOk{left:330px;top:170px;width:440px}
+#mPago{left:290px;top:92px;width:520px}#mPago .mh h3{color:#214172;font-size:19px;font-weight:900}
+.pg-cab{background:#f6f8fc;border:1px solid #e8edf5;border-radius:12px;padding:9px 13px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center}.pg-cab .tot{font-size:17px;color:#1e2d54}
+.pg-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:11px 0}.pg-op{border:2px solid #e3e9f3;border-radius:13px;padding:10px 6px;text-align:center}.pg-op.on{border-color:#1F409C;background:#f0f5ff}
+.pg-ic{width:36px;height:36px;border-radius:50%;background:#eef2f7;color:#64748b;display:flex;align-items:center;justify-content:center;margin:0 auto 4px}.pg-op.on .pg-ic{background:#1F409C;color:#fff}
+.pg-op b{display:block;font-size:13px;font-weight:800;color:#1e2d54}.pg-op small{font-size:10.5px;color:#64748b}
+.pg-det{border:1px solid #e8edf5;border-radius:12px;padding:10px 13px}.pg-det b{font-size:12.5px}.pg-det small{display:block;font-size:11px;color:#64748b;margin-top:7px}
+.pg-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.pg-chips span{border:1px solid #dfe5ef;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;color:#475569}.pg-chips span.on{background:#1F409C;border-color:#1F409C;color:#fff}
 .alerta{position:relative;background:#f0faf4;border:1.5px solid #bfe8cf;color:#166534;border-radius:14px;padding:13px 16px 13px 50px;font-size:13.5px;line-height:1.8}
 .alerta .i{position:absolute;left:15px;top:50%;margin-top:-12px;width:24px;height:24px;color:#1a9d5a}
 </style>
@@ -238,6 +245,19 @@ table.rev th:nth-child(1),table.rev td:nth-child(1){border-right:none;padding:0 
         <div id="sug"><span>Taco Fischer N° 8 (bolsa x 100)<i>1011</i></span><em>$2700.00</em></div>
       </div>
 
+      <!-- 6.1.2: con Finanzas activa, antes de cargar pregunta cómo se paga -->
+      <div class="modal" id="mPago">
+        <div class="mh"><h3>¿Cómo se paga esta boleta?</h3><span class="x">✕</span></div>
+        <div class="mcuerpo">
+          <div class="pg-cab"><span><b>Distribuidora Norte</b> · boleta A 0003-00012901</span><b class="tot">$ 272.989,55</b></div>
+          <div class="pg-ops"><div class="pg-op on"><span class="pg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg></span><b>De contado</b><small>Ya la pagué</small></div>
+            <div class="pg-op"><span class="pg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3"/></svg></span><b>A plazo</b><small>La pago después</small></div>
+            <div class="pg-op"><span class="pg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="9"/><polyline points="8.2 12.3 10.9 15 15.8 9.6"/></svg></span><b>Ya estaba pagada</b><small>Por adelantado</small></div></div>
+          <div class="pg-det"><b>¿De dónde salió la plata?</b><div class="pg-chips"><span class="on" id="pgEf">Efectivo</span><span>Banco y billeteras</span><span>Cheque de cartera</span><span>Pago mixto</span></div><small>Se descuenta de ese bolsillo en Finanzas.</small></div>
+        </div>
+        <div class="mpie"><div class="btn">Cancelar</div><div class="btn pri" id="bPagar">Confirmar boleta</div></div>
+      </div>
+
       <div class="modal" id="mOk">
         <div class="mh"><h3>✅ Boleta cargada</h3><span class="x">✕</span></div>
         <div class="mcuerpo"><div class="alerta"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.2 11 14.7 15.6 9.8"/></svg>Boleta registrada.<br><b>6</b> producto(s) con costo actualizado.<br><b>6</b> producto(s) con stock actualizado.</div></div>
@@ -315,18 +335,18 @@ $("cLista").innerHTML = `<tr id="rNueva"><td class="fecha" id="nFec"></td><td>Di
   + vieja("2026-10-21 11:05:37", "Distribuidora Norte", "A 0003-00012790", "342118.50", "59375.60")
   + vieja("2026-10-14 09:30:02", "Pinturas del Centro", "A 0004-00001982", "214380.00", "37205.62");
 
-const FIN = 24300, DUR = FIN + 4100, FOTO = 13200;
-const T = { usar: 15300, foco: 16700, sug: 17350, sel: 18000, rep: 19100, ent: 19700, si: 20600, apl: 20850, conf: 22200, ok: 23700 };
+const FIN = 26700, DUR = FIN + 4100, FOTO = 13200;
+const T = { usar: 15300, foco: 16700, sug: 17350, sel: 18000, rep: 19100, ent: 19700, si: 20600, apl: 20850, conf: 22200, pago: 23950, ok: 26100 };
 const CAM = [[0, 640, 360, 1], [4500, 640, 360, 1], [5100, 660, 330, 1.14], [7300, 660, 330, 1.14], [7800, 640, 360, 1],
   [8200, 760, 300, 1.25], [9900, 760, 300, 1.25], [10500, 640, 360, 1], [11000, 640, 400, 1.04], [14300, 640, 400, 1.04],
   [14900, 470, 420, 1.42], [16000, 470, 420, 1.42], [16500, 560, 430, 1.42], [18300, 560, 430, 1.42],
-  [18800, 640, 250, 1.12], [19500, 640, 250, 1.12], [20000, 640, 440, 1.12], [21800, 640, 440, 1.12], [22350, 640, 360, 1], [23800, 640, 360, 1]];
+  [18800, 640, 250, 1.12], [19500, 640, 250, 1.12], [20000, 640, 440, 1.12], [21800, 640, 440, 1.12], [22350, 640, 360, 1], [23800, 640, 360, 1], [26300, 640, 360, 1]];
 const cSi = [20500, 0, 0], cSi2 = [20900, 0, 0];
 const CAMINO = [[3300, 700, 640], [4300, "bIA"], [5200, "iProv", -40], [5800, "foto"], [5950, "foto"], [6600, "iDrop"],
   [7200, "iAnalizar"], [8300, 900, 330], [9800, "bVer"], [10600, 1150, 210], [14300, 1150, 210], [15200, "bUsar", -16, 3], [15500, "bUsar", 30, 30], [16600, "iFias5"],
-  [17400, "iFias5", 30, 26], [17900, "sug", -60], [18100, "sug", -60], [19000, "bRep"], [19300, "bRep", 30, 30], cSi, cSi2, [22100, "bConf"], [22400, "bConf", -40, -40], [23600, "bOk"], [24200, "bOk", 40, 40]];
-const CLICS = [4400, 5250, 5850, 7250, 9900, T.usar, T.foco, T.sel, T.rep, T.si, T.conf, T.ok];
-const VIS = [3300, 24000];
+  [17400, "iFias5", 30, 26], [17900, "sug", -60], [18100, "sug", -60], [19000, "bRep"], [19300, "bRep", 30, 30], cSi, cSi2, [22100, "bConf"], [22400, "bConf", -40, -40], [23100, "pgEf", 20, 10], [23850, "bPagar"], [24150, "bPagar", -40, -40], [26000, "bOk"], [26600, "bOk", 40, 40]];
+const CLICS = [4400, 5250, 5850, 7250, 9900, T.usar, T.foco, T.sel, T.rep, T.si, T.conf, T.pago, T.ok];
+const VIS = [3300, 26400];
 const SUBS = [
   [3000, 4400, "La boleta del proveedor <em>no se tipea</em>"],
   [4600, 7300, "Le sacás <em>una foto</em> y la subís"],
@@ -337,7 +357,9 @@ const SUBS = [
   [14800, 16200, "El amarillo: <em>Usar FIAS</em> y queda verde"],
   [16300, 18350, "El rojo lo buscás y <em>lo vinculás</em>"],
   [18500, 21600, "Y el flete, <em>repartido en los costos</em>"],
-  [21800, 23900, "Confirmás y suben <em>stock y costos</em>"],
+  [21800, 22450, "Confirmás <em>la boleta</em>"],
+  [22700, 24050, "Y decís <em>cómo la pagaste</em>"],
+  [24350, 26300, "Suben <em>stock y costos</em>, solos"],
 ];
 // Centro de un elemento dentro de la ventana
 function rel(el) { let x = 0, y = 0, e = el; while (e && e.id !== "win") { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x + el.offsetWidth / 2, y + el.offsetHeight / 2]; }
@@ -365,8 +387,9 @@ function ESCENA(t) {
   // Ventanas
   const m1 = modal($("mIA"), t, 4550, 7500);
   const m2 = modal($("mRev"), t, 10050, T.conf + 150);
-  const m3 = modal($("mOk"), t, T.conf + 250, T.ok + 100);
-  S($("velo"), Math.max(m1, m2, m3));
+  const m4 = modal($("mPago"), t, T.conf + 250, T.pago + 100);
+  const m3 = modal($("mOk"), t, T.pago + 250, T.ok + 100);
+  S($("velo"), Math.max(m1, m2, m3, m4));
   $("iProvTxt").textContent = t > 5400 ? "Distribuidora Norte" : "— Sin filtrar por proveedor —";
   $("iProv").classList.toggle("foco", t > 5250 && t < 5700);
   // La foto aparece, el cursor la arrastra y la suelta en el recuadro

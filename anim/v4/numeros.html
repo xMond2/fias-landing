@@ -22,13 +22,30 @@
 .kpi .ki svg{width:20px;height:20px}
 .kpi small{display:block;font-size:10.5px;color:var(--txt2);line-height:1.25}
 .kpi b{display:block;font-size:16.5px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
-.tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tj{display:flex;align-items:center;gap:16px;padding:0 20px;height:96px}
-.tj .ti{width:52px;height:52px;border-radius:14px;background:#eef3ff;color:#2a52be;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tj{display:flex;align-items:center;gap:14px;padding:0 18px;height:74px}
+.tj .ti{width:44px;height:44px;border-radius:14px;background:#eef3ff;color:#2a52be;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
 .tj .ti svg{width:26px;height:26px}
 .tj b{display:block;font-size:17px;font-weight:800;letter-spacing:-.01em}
-.tj small{display:block;font-size:12px;color:var(--txt2);margin-top:3px;line-height:1.3}
+.tj small{display:block;font-size:11px;color:var(--txt2);margin-top:3px;line-height:1.3}
 .tj .fl{margin-left:auto;color:#2a52be;font-size:20px;font-weight:700}
+/* Finanzas y Gastos (6.1.2) */
+.fz3{display:flex;align-items:stretch;gap:8px;padding:12px 14px;margin-bottom:12px}.fzk{flex:1;padding:6px 8px;opacity:0;visibility:hidden}.fzk small{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--txt2)}.fzk small i{width:8px;height:8px;border-radius:50%}
+.fzk b{display:block;font-size:27px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:3px;white-space:nowrap}.fzk em{display:block;font-style:normal;font-size:10.5px;color:var(--txt2);margin-top:3px}
+.fzk.libre{background:#eafaf0;border:1px solid #bfe8cd;border-radius:14px;padding:10px 16px}.fzk.libre b{color:#15803d;font-size:30px}.fzo{align-self:center;font-size:26px;font-weight:900;color:#b6c2d6;opacity:0}
+.fz4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.fzc{display:flex;align-items:center;gap:10px;padding:12px 12px;height:66px;opacity:0;visibility:hidden}
+.fzc .mi{width:34px;height:34px;border-radius:10px;background:#eef3ff;color:#2a52be;flex:0 0 auto;display:flex;align-items:center;justify-content:center}.fzc .mi svg{width:17px;height:17px}
+.fzc b{display:block;font-size:13px;font-weight:800;line-height:1.15}.fzc small{display:block;font-size:10.5px;color:var(--txt2);margin-top:2px}.fzc u{margin-left:auto;text-decoration:none;background:#1F409C;color:#fff;font-weight:800;font-size:11px;border-radius:999px;padding:2px 9px}
+.fza{padding:12px 16px}.fza h4{font-size:14px;font-weight:800;display:flex;justify-content:space-between}.fza h4 span{font-weight:600;font-size:11px;color:var(--txt2)}
+.fzr{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #eef2f7;opacity:0;visibility:hidden}.fzr:first-of-type{margin-top:8px}.fzr i{width:9px;height:9px;border-radius:50%;flex:0 0 auto}.fzr i.r{background:#dc2626}.fzr i.a{background:#d9a406}
+.fzr b{display:block;font-size:13px;font-weight:800}.fzr small{display:block;font-size:11px;color:var(--txt2);margin-top:1px}.fzr a{margin-left:auto;color:#2a52be;font-weight:800;font-size:12px;white-space:nowrap}
+.au{text-decoration:none;font-size:8.5px;font-weight:800;background:#eef2f7;color:#64748b;border-radius:6px;padding:1px 5px;margin-left:4px}
+.gtb{padding:12px 14px}.gth{display:flex;align-items:center;margin-bottom:8px}.gtb table{width:100%;border-collapse:collapse;font-size:12.5px}.gtb th{text-align:left;font-size:11px;color:var(--txt2);font-weight:800;padding:8px 10px;background:#f6f9fd}
+.gtb td{padding:9px 10px;border-bottom:1px solid #eef2f7}.gtb td.m{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.gtb tbody tr{opacity:0}
+#mCua{left:250px;top:150px;width:470px}#mCua .mh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--linea)}#mCua .mh h3{font-size:18px;font-weight:900;color:#214172}
+#mCua .mh .x{width:30px;height:30px;border-radius:50%;background:#eef5fb;display:flex;align-items:center;justify-content:center;color:#2a4d85;font-size:13px}#mCua .cb{padding:14px 18px 16px}
+.cq{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #eef2f7;font-size:13.5px}.cq small{color:var(--txt2);font-size:11px;margin-left:6px}.cq b{font-weight:800;font-variant-numeric:tabular-nums}
+.cq.tot{border:1.5px solid #c9d9f5;background:#f3f7ff;border-radius:12px;padding:11px 14px;margin-top:10px;font-weight:800}.cq.tot b{font-size:18px;color:#16305e}
 /* Métricas y Rentabilidad */
 .barra{display:flex;align-items:center;gap:12px;padding:8px 10px;margin-bottom:12px}
 .barra .fx{width:28px;height:28px;border:1px solid var(--linea);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--txt2)}
@@ -136,7 +153,7 @@
           <!-- Menú Informes (captura informes_01) -->
           <div class="scr" id="sInf">
             <div class="pg"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 20V11M12 20V5M18 20v-6"/></svg></div>
-              <div><h2>Informes</h2><p>Ingresos, IVA, clientes, capital, métricas y rentabilidad.</p></div></div>
+              <div><h2>Informes</h2><p>Ingresos, IVA, clientes, capital, métricas, rentabilidad, finanzas y gastos.</p></div></div>
             <div class="card kpis" id="kpis">
               <div class="kpi"><div class="ki"><svg class="ico" viewBox="0 0 24 24"><path d="M15.5 7.5c-.6-1.2-2-1.9-3.5-1.9-2 0-3.5 1.1-3.5 2.6 0 3.6 7.2 1.9 7.2 5.4 0 1.5-1.6 2.6-3.7 2.6-1.6 0-3-.8-3.6-1.9M12 3.5v2.1M12 16.3v2.2"/></svg></div><div><small>Flujo de caja</small><b id="k1">$ 340.970,00</b><small>Lo que entró menos lo que salió, este mes</small></div></div>
               <div class="kpi"><div class="ki"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg></div><div><small>Utilidad neta</small><b id="k2">$ 145.330,00</b><small>Margen neto 26,5 % · este mes</small></div></div>
@@ -150,6 +167,8 @@
               <div class="card tj"><div class="ti"><svg class="ico" viewBox="0 0 24 24"><path d="M15.5 7.5c-.6-1.2-2-1.9-3.5-1.9-2 0-3.5 1.1-3.5 2.6 0 3.6 7.2 1.9 7.2 5.4 0 1.5-1.6 2.6-3.7 2.6-1.6 0-3-.8-3.6-1.9M12 3.5v2.1M12 16.3v2.2"/></svg></div><div><b>Capital</b><small>Stock valorizado y fiados pendientes.</small></div><span class="fl">›</span></div>
               <div class="card tj" id="tMet"><div class="ti"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><div><b>Métricas</b><small>Resultado del mes, últimos 12 meses y gastos.</small></div><span class="fl">›</span></div>
               <div class="card tj" id="tRen"><div class="ti"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 12.5 11 5h8v8l-7.5 7.5z"/><circle cx="15" cy="9" r="1.3"/></svg></div><div><b>Rentabilidad</b><small>Lo que deja cada producto, con roturas y vencidos.</small></div><span class="fl">›</span></div>
+              <div class="card tj" id="tFin"><div class="ti"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div><div><b>Finanzas</b><small>La plata real del negocio: dónde está, qué hay que pagar y cuánto queda libre.</small></div><span class="fl">›</span></div>
+              <div class="card tj" id="tGas"><div class="ti"><svg class="ico" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></div><div><b>Gastos</b><small>Sueldos, alquiler, servicios, impuestos y salidas de caja, mes a mes.</small></div><span class="fl">›</span></div>
             </div>
           </div>
 
@@ -225,6 +244,56 @@
           </div>
 
           <!-- Rentabilidad por producto (captura informes_04) -->
+          <!-- Finanzas (6.1.2): plata del negocio − a pagar = plata libre -->
+          <div class="scr" id="sFin">
+            <div class="pg"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></div>
+              <div><h2>Finanzas</h2><p>La plata real del negocio: dónde está, cuánto hay que pagar y cuánto queda libre.</p></div>
+              <div class="volver" id="bVolverF"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</div></div>
+            <div class="card fz3" id="fz3">
+              <div class="fzk" id="f1"><small><i style="background:#2a52be"></i>Plata del negocio hoy</small><b id="fv1">$ 0</b><em>Efectivo + banco + cheques</em></div><span class="fzo" id="fo1">−</span>
+              <div class="fzk" id="f2"><small><i style="background:#d97706"></i>A pagar a proveedores</small><b id="fv2">$ 0</b><em>2 boletas · 1 cheque propio</em></div><span class="fzo" id="fo2">=</span>
+              <div class="fzk libre" id="f3"><small><i style="background:#16a34a"></i>Plata libre</small><b id="fv3">$ 0</b><em>Lo que queda después de pagar lo que debés</em></div>
+            </div>
+            <div class="fz4">
+              <div class="card fzc" id="fc1"><span class="mi"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="8" width="13" height="9" rx="1.5"/><path d="M15 11h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/></svg></span><div><b>Pagos a proveedores</b><small>$ 342.118 en boletas</small></div><u>2</u></div>
+              <div class="card fzc" id="fc2"><span class="mi"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 11h6M7 14h3"/><path d="m15 14 1.5 1.5 3-3.5"/></svg></span><div><b>Cartera de cheques</b><small>$ 120.000 en cartera</small></div><u>2</u></div>
+              <div class="card fzc" id="fc3"><span class="mi"><svg class="ico" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/></svg></span><div><b>Pedidos por llegar</b><small>$ 186.400 estimado</small></div><u>1</u></div>
+              <div class="card fzc" id="fc4"><span class="mi"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16M7 20V10M12 20V5M17 20v-7"/></svg></span><div><b>Resumen por mes</b><small>Mes a mes, por bolsillo</small></div></div>
+            </div>
+            <div class="card fza" id="fza"><h4>Para tener en cuenta <span>3 avisos</span></h4>
+              <div class="fzr" id="fa1"><i class="r"></i><div><b>Próximo vencimiento: Distribuidora Norte · $ 214.380,00</b><small>vence en 3 días</small></div><a>Ver pagos ›</a></div>
+              <div class="fzr" id="fa2"><i class="a"></i><div><b>1 cheque en cartera ya se puede depositar ($ 80.000,00).</b><small>de Juan Pérez</small></div><a>Ver cheques ›</a></div>
+              <div class="fzr" id="fa3"><i class="r"></i><div><b>1 cheque propio por $ 90.000,00</b><small>se debita esta semana. En el Banco hay $ 412.500,00 disponibles.</small></div><a>Ver cheques ›</a></div>
+            </div>
+          </div>
+
+          <!-- Gastos (6.1.2) -->
+          <div class="scr" id="sGas">
+            <div class="pg"><div class="ic" style="background:#fdecec;color:#e5484d"><svg viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></div>
+              <div><h2>Gastos</h2><p>Lo que gasta el negocio cada mes: sueldos, alquiler, servicios, impuestos y salidas de caja.</p></div>
+              <div class="volver" id="bVolverG"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Volver</div></div>
+            <div class="card barra"><span class="fx">‹</span><b>Noviembre 2026</b><span class="fx" style="opacity:.5">›</span></div>
+            <div class="cinco">
+              <div class="card mc" id="g1"><div class="mt"><span class="mi r"><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6"/></svg></span>Gastos cargados</div><b id="gv1">$ 0</b><small>sueldos, alquiler, servicios…</small></div>
+              <div class="card mc" id="g2"><div class="mt"><span class="mi n"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><circle cx="12" cy="12.5" r="2.2"/></svg></span>Salidas de caja <u class="au">AUTO</u></div><b id="gv2">$ 0</b><small>entran solas desde la caja</small></div>
+              <div class="card mc" id="g3" style="background:#fff5f5;border-color:#f8d4d4"><div class="mt"><span class="mi r"><svg class="ico" viewBox="0 0 24 24"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg></span>Gastos del mes</div><b id="gv3" class="r">$ 0</b><small>se restan en la utilidad neta</small></div>
+              <div class="card mc" id="g4"><div class="mt"><span class="mi"><svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg></span>Sobre las ventas</div><b id="gv4">0 %</b><small>de cada $100 vendidos</small></div>
+              <div class="card mc" id="g5"><div class="mt"><span class="mi"><svg class="ico" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></span>Boletas de compra <u class="au">AUTO</u></div><b id="gv5">$ 0</b><small>referencia: reponen stock</small></div>
+            </div>
+            <div class="card gtb"><div class="gth"><span class="tab on">Todas</span><div style="margin-left:auto;display:flex;gap:8px"><span class="tab" id="bCuanto">¿Cuánto compré y gasté?</span><span class="tab on">+ Cargar gasto</span></div></div>
+              <table><thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th>Pagado con</th><th style="text-align:right">Monto</th></tr></thead><tbody>
+                <tr id="gr4"><td>04/11/2026</td><td>Salida de caja <u class="au">AUTO</u></td><td>Flete</td><td>Efectivo</td><td class="m">$ 8.500,00</td></tr>
+              </tbody></table>
+              <div style="font-size:11px;color:var(--txt2);margin-top:10px;line-height:1.4">Las <b>salidas de caja</b> entran solas desde Cierre de caja. Las <b>boletas de compra</b> no son gastos: reponen stock.</div></div>
+            <div class="modal" id="mCua"><div class="mh"><h3>¿Cuánto compré y gasté?</h3><span class="x">✕</span></div>
+              <div class="cb"><div class="tabs" style="margin:0 0 10px"><span class="tab on">Este mes</span><span class="tab">Mes pasado</span><span class="tab">Elegir fechas</span></div>
+                <div class="cq"><span>Boletas de compra <small>2 boletas</small></span><b>$ 342.118,50</b></div>
+                <div class="cq"><span>Compras sin boleta <small>1 compra</small></span><b>$ 64.000,00</b></div>
+                <div class="cq"><span>Devoluciones de compra <small>1 devolución</small></span><b style="color:#16a34a">− $ 28.920,00</b></div>
+                <div class="cq"><span>Gastos y salidas de caja</span><b>$ 8.500,00</b></div>
+                <div class="cq tot"><span>Total que salió por compras y gastos</span><b id="cqT">$ 385.698,50</b></div></div></div>
+          </div>
+
           <div class="scr" id="sRen">
             <div class="pg"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3.5 12.5 11 5h8v8l-7.5 7.5z"/><circle cx="15" cy="9" r="1.3"/></svg></div>
               <div><h2>Rentabilidad por producto</h2><p>Lo que deja de verdad cada producto, descontando roturas y vencidos.</p></div>
@@ -286,7 +355,7 @@
 // ventas 549.230 − costo 395.400 = utilidad bruta 153.830 (28 %); − gastos 8.500 − mermas 0 = utilidad neta 145.330 (26,5 %).
 // Ingresos y egresos (criterio de lo cobrado): contado 309.470 + fiados 40.000 − salidas 8.500 = flujo 340.970, igual al indicador del menú.
 // Margen real 153.830 / 395.400 = 38,9 % sobre el costo. Equilibrio 8.500 / 0,28 ≈ 30.348.
-const DUR = 29600, FOTO = 17200;
+const DUR = 41600, FOTO = 17200;
 
 // Curva de equilibrio: eje x días 1 a 30, eje y $0 a $6M
 const X = d => 40 + (d - 1) / 29 * 380, Y = v => 172 - v / 6e6 * 160;
@@ -315,21 +384,28 @@ $("lSol").style.strokeDasharray = largoSol;
 const CAM = [[0, 640, 380, 1], [3600, 640, 380, 1], [4400, 740, 250, 1.3], [5700, 740, 250, 1.3], [6300, 640, 380, 1],
   [6900, 640, 380, 1], [7400, 745, 262, 1.2], [8600, 745, 262, 1.2], [9100, 745, 450, 1.2], [10700, 745, 450, 1.2], [11100, 640, 380, 1],
   [12500, 640, 380, 1], [13100, 745, 300, 1.25], [14900, 745, 300, 1.25], [15600, 585, 465, 1.3], [18100, 585, 465, 1.3], [18700, 640, 380, 1],
-  [20200, 640, 380, 1], [20800, 760, 300, 1.25], [22500, 760, 300, 1.25], [23100, 610, 425, 1.22], [25000, 610, 425, 1.22], [25600, 640, 380, 1]];
+  [20200, 640, 380, 1], [20800, 745, 262, 1.2], [22500, 745, 262, 1.2], [23000, 745, 480, 1.2], [25200, 745, 480, 1.2], [25500, 640, 380, 1],
+  [26800, 640, 380, 1], [27300, 745, 300, 1.2], [28900, 745, 300, 1.2], [29300, 700, 380, 1.15], [30450, 700, 380, 1.15], [30750, 640, 380, 1],
+  [32200, 640, 380, 1], [32800, 760, 300, 1.25], [34500, 760, 300, 1.25], [35100, 610, 425, 1.22], [37000, 610, 425, 1.22], [37600, 640, 380, 1]];
 const CAMINO = [
   [3300, 760, 640], [4800, 820, 420], [6200, "tIng", -60, 6], [7500, 640, 330], [9400, 900, 500], [10700, 880, 648],
   [11100, "bVolverI", -8, 2], [11800, "tMet", -60, 6], [13000, 860, 520], [15200, 900, 600], [18200, 980, 400],
-  [18900, "bVolver", -8, 2], [19600, "tRen", -60, 6], [21100, 880, 460], [23200, 980, 520], [25100, 1000, 560]];
-const CLICS = [6300, 11200, 11900, 19000, 19700];
-const VIS = [3300, 25200];
+  [18900, "bVolver", -8, 2], [19600, "tFin", -60, 6], [21500, 780, 330], [23600, 900, 560], [25350, "bVolverF", -8, 2], [26150, "tGas", -60, 6],
+  [27800, 800, 420], [29150, "bCuanto", 0, 3], [30300, 760, 470], [30600, "bVolverG", -8, 2], [31600, "tRen", -60, 6], [33100, 880, 460], [35200, 980, 520], [37100, 1000, 560]];
+const CLICS = [6300, 11200, 11900, 19000, 19700, 25450, 26250, 29250, 30700, 31700];
+const VIS = [3300, 37200];
 const SUBS = [
   [3600, 6100, "La plata que entró y la que <em>ganaste</em>"],
   [7000, 8800, "El fiado cuenta <em>cuando lo cobrás</em>"],
   [8950, 11000, "Cada peso, por <em>medio de pago</em>"],
   [12600, 15200, "Ventas menos costos: <em>lo que te queda</em>"],
   [15600, 18200, "El día que la cruzás, <em>empezás a ganar</em>"],
-  [20300, 22500, "Lo que te deja <em>cada producto</em>"],
-  [22700, 25100, "Descontando roturas y <em>vencidos</em>"],
+  [20400, 22700, "La plata real: <em>cuánto te queda libre</em>"],
+  [22900, 25300, "Cheques y vencimientos: <em>te avisa</em>"],
+  [26900, 28900, "Todos los gastos, <em>mes a mes</em>"],
+  [29350, 30500, "Y cuánto <em>compraste y gastaste</em>"],
+  [32300, 34500, "Lo que te deja <em>cada producto</em>"],
+  [34700, 37100, "Descontando roturas y <em>vencidos</em>"],
 ];
 
 function rel(el, base) { let x = 0, y = 0, e = el; while (e && e !== base) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y, el.offsetWidth, el.offsetHeight]; }
@@ -351,14 +427,27 @@ function ESCENA(t) {
   const out = p(t, 2200, 2700);
   fade($("pk"), t, 150); fade($("ph"), t, 400, 0, 24); fade($("ps"), t, 800, 0, 24);
   $("portada").style.opacity = 1 - out; $("portada").style.transform = `scale(${1 + .06 * out})`; $("portada").style.visibility = out >= 1 ? "hidden" : "visible";
-  const w = eo(p(t, 2300, 3300)), wo = 1 - p(t, 25500, 26000);
+  const w = eo(p(t, 2300, 3300)), wo = 1 - p(t, 37500, 38000);
   S($("win"), w * wo, `translateY(${90 * (1 - w)}px) scale(${.9 + .1 * w}) perspective(1600px) rotateX(${10 * (1 - w)}deg)`);
 
   // Pantallas: Informes → Ingresos y egresos → (Volver) Informes → Métricas → (Volver) Informes → Rentabilidad
-  pant($("sInf"), t, [[0, 6450], [11300, 12050], [19100, 19850]]);
+  pant($("sInf"), t, [[0, 6450], [11300, 12050], [19100, 19850], [25600, 26400], [30850, 31850]]);
+  pant($("sFin"), t, [[20050, 25450]]);
+  pant($("sGas"), t, [[26600, 30700]]);
   pant($("sIng"), t, [[6650, 11150]]);
   pant($("sMet"), t, [[12250, 18950]]);
-  pant($("sRen"), t, [[20050, 0]]);
+  pant($("sRen"), t, [[32050, 0]]);
+
+  // Finanzas: plata del negocio − a pagar = plata libre; después las cuatro tarjetas y los avisos
+  [[1, 20300, 968400], [2, 20900, 432118.5], [3, 21500, 536281.5]].forEach(([i, a, v]) => { fade($("f" + i), t, a, 0, 12); cuenta($("fv" + i), t, a, v, n => plata(Math.floor(n)) + (n >= v - 1 ? (i === 1 ? ",00" : ",50") : "")); });
+  S($("fo1"), p(t, 20800, 21000)); S($("fo2"), p(t, 21400, 21600));
+  for (let i = 1; i <= 4; i++) fade($("fc" + i), t, 22000 + i * 140, 0, 10);
+  for (let i = 1; i <= 3; i++) fade($("fa" + i), t, 23000 + i * 350, 0, 8, 260);
+  // Gastos: tarjetas, renglones y la planilla «¿Cuánto compré y gasté?»
+  [[1, 0, 0], [2, 8500, 0], [3, 8500, 0], [5, 342118, 0]].forEach(([i, v], k) => { const a = 26850 + k * 200; fade($("g" + i), t, a, 0, 12); cuenta($("gv" + i), t, a, v, pesos0); });
+  fade($("g4"), t, 27450, 0, 12); $("gv4").textContent = (1.5 * eo(p(t, 27450, 28350))).toFixed(1).replace(".", ",") + " %";
+  $("gr4").style.opacity = p(t, 27900, 28200);
+  modal($("mCua"), t, 29350, 30450);
 
   // Informes: los 4 indicadores cuentan
   cuenta($("k1"), t, 3500, 340970, pesos2); cuenta($("k2"), t, 3600, 145330, pesos2);
@@ -387,19 +476,19 @@ function ESCENA(t) {
   pop($("gCubriste"), t, 16550, 18500);
 
   // Rentabilidad
-  ["w1", null, "w3"].forEach((id, i) => { if (id) cuenta($(id), t, 20150 + i * 260, 153830, pesos0); });
-  for (let i = 1; i <= 5; i++) fade($("r" + i), t, 20150 + (i - 1) * 260, 0, 12);
-  $("w4").textContent = (38.9 * eo(p(t, 20930, 21830))).toFixed(1).replace(".", ",") + " %";
+  ["w1", null, "w3"].forEach((id, i) => { if (id) cuenta($(id), t, 32150 + i * 260, 153830, pesos0); });
+  for (let i = 1; i <= 5; i++) fade($("r" + i), t, 32150 + (i - 1) * 260, 0, 12);
+  $("w4").textContent = (38.9 * eo(p(t, 32930, 33830))).toFixed(1).replace(".", ",") + " %";
   const [rx, ry, rw, rh] = rel($("r4"), $("sRen"));
   $("gReal").style.left = (rx + rw / 2 - $("gReal").offsetWidth / 2) + "px"; $("gReal").style.top = (ry + rh + 10) + "px";
-  pop($("gReal"), t, 21300, 22600);
-  S($("pB"), p(t, 23000, 23200)); S($("pR"), p(t, 23200, 23400)); S($("pLab"), p(t, 23300, 23600));
-  aro(t, [[$("kpis"), 4500, 5800], [$("tIng"), 5900, 6400], [$("i2"), 7500, 8650], [$("tMet"), 11500, 12000], [$("tRen"), 19300, 19800], [$("r2"), 22800, 24900]]);
+  pop($("gReal"), t, 33300, 34600);
+  S($("pB"), p(t, 35000, 35200)); S($("pR"), p(t, 35200, 35400)); S($("pLab"), p(t, 35300, 35600));
+  aro(t, [[$("kpis"), 4500, 5800], [$("tIng"), 5900, 6400], [$("i2"), 7500, 8650], [$("tMet"), 11500, 12000], [$("tFin"), 19300, 19800], [$("f3"), 21700, 22650], [$("tGas"), 25850, 26350], [$("g3"), 27900, 28800], [$("tRen"), 31300, 31800], [$("r2"), 34800, 36900]]);
 
   // Cierre
-  const c = p(t, 25800, 26300) * (1 - p(t, 29000, 29500));
+  const c = p(t, 37800, 38300) * (1 - p(t, 41000, 41500));
   S($("cierre"), c);
-  fade($("cm"), t, 25900); fade($("ch"), t, 26200, 0, 24); fade($("cs"), t, 26700, 0, 24);
+  fade($("cm"), t, 37900); fade($("ch"), t, 38200, 0, 24); fade($("cs"), t, 38700, 0, 24);
 }
 </script>
 </body>

@@ -306,7 +306,7 @@ const iE = TUT.findIndex(x => x[1] === "Etiquetas de góndola");
 let _r = "";
 $("lista").innerHTML = `<div class="intro">Tocá <b>Empezar</b>: FIAS te lleva a la pantalla, oscurece todo y te marca qué tocar. Avanza solo cuando lo hacés. Podés salir cuando quieras.</div>`
   + TUT.map(([r, t, d, n, m], i) => (r !== _r ? `<div class="rama">${(_r = r).toUpperCase()}</div>` : "") + `<div class="tr" id="tr${i}"><div class="pl" id="tpl${i}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div><b>${t}</b><small>${d} · ${n} pasos · ${m} min</small></div><div class="btn pri" id="eb${i}">Empezar</div></div>`).join("")
-  + `<div id="hechos">0 de 25 hechos.</div>`;
+  + `<div id="hechos">0 de 37 hechos.</div>`;
 // Productos (BASE, sección F; mismo aspecto que la captura productos_01)
 const PR = [["1001", "Martillo carpintero 27 mm mango fibra", "Ferrosur", 9800, 45, 14210, 11, 0], ["1002", "Destornillador Phillips PH2 x 100 mm", "Ferrosur", 2600, 50, 3900, 28, 0],
   ["1003", 'Pinza universal 8" aislada', "Ferrosur", 8900, 45, 12900, 11, 1], ["1004", "Cinta métrica 5 m x 19 mm", "Ferrosur", 4300, 50, 6450, 24, 0],
@@ -328,7 +328,7 @@ const CLICS = [T.aj, T.ver, T.emp, T.prod, T.eti, T.ent, T.can, T.term, T.cfg, T
 const VIS = [3300, 24500];
 const SUBS = [
   [3400, 5350, "Entrás por <em>Ajustes de sistema</em>"],
-  [5500, 7950, "<em>25 tutoriales</em> adentro del programa"],
+  [5500, 7950, "<em>Más de 35 tutoriales</em>, en el programa"],
   [8200, 10000, "Oscurece todo y te marca <em>qué tocar</em>"],
   [10300, 12250, "Y avanza cuando <em>vos</em> lo hacés"],
   [12500, 16000, "Te explica <em>cada paso</em>, en la pantalla"],
@@ -398,7 +398,7 @@ function ESCENA(t) {
   $("tr" + iE).classList.toggle("done", hecho);
   $("tpl" + iE).innerHTML = hecho ? "✓" : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
   $("eb" + iE).textContent = hecho ? "Repetir" : "Empezar";
-  $("hechos").textContent = (hecho ? 1 : 0) + " de 25 hechos.";
+  $("hechos").textContent = (hecho ? 1 : 0) + " de 37 hechos.";
 
   // Imprimir etiquetas
   S($("velo"), Math.max(m1, modal($("mEti"), t, T.eti + 130, T.can + 100)));

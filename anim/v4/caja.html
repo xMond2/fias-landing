@@ -63,11 +63,19 @@
 #mCerrar .mh h3,#mOk .mh h3{color:#214172;font-size:19px;font-weight:900}
 #mCerrar .mh .x,#mOk .mh .x{width:32px;height:32px;border-radius:50%;background:#eef5fb;display:flex;align-items:center;justify-content:center;color:#2a4d85;font-size:14px}
 #mCerrar .cb{padding:14px 20px 12px}
+.cz-ban{display:flex;gap:12px;align-items:center;border:1px solid #f5d0d0;background:linear-gradient(90deg,#fdf1f1,#fff);border-radius:13px;padding:11px 13px}
+.cz-ic{width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid #f5d0d0;color:#dc2626;display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+.cz-ban b{display:block;font-size:14.5px;font-weight:800;color:#1e2a44}.cz-ban small{font-size:11.5px;color:var(--txt2)}
+.cz-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.cz-k{border:1px solid var(--linea);border-radius:12px;padding:9px 12px;background:#f8fafc}
+.cz-k small{display:block;font-size:10.5px;color:var(--txt2);font-weight:700}.cz-k b{font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;color:#16305e}
+#qBox{background:#f0fbf4;border-color:#cdebd7}#qBox small{color:#15803d}#qBox b{color:#15803d}
+.cz-lb{font-size:10.5px;font-weight:800;color:var(--txt2);letter-spacing:.05em;margin:12px 0 5px}
+#mCerrar .inp{width:100%!important;height:48px!important;font-size:22px!important;font-weight:900;color:#16305e;gap:9px}.cz-ps{color:#94a3b8;font-weight:800}
 #mCerrar .rr{display:flex;justify-content:space-between;align-items:flex-end;font-size:14.5px}
 #mCerrar .rr b{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;margin-top:16px}
 #mCerrar .lb{font-weight:800;font-size:15px;margin:12px 0 5px}
 #mCerrar .inp{width:228px;height:40px;border:1px solid var(--linea);border-radius:11px;display:flex;align-items:center;padding:0 13px;font-size:14px;font-variant-numeric:tabular-nums}
-#mCerrar .inp.foco{border-color:#2a52be;box-shadow:0 0 0 3px rgba(42,82,190,.16)}
+#mCerrar .inp.foco,#inpW.foco{border-color:#2a52be;box-shadow:0 0 0 3px rgba(42,82,190,.16)}
 #mCerrar .sep{margin:12px 0}
 #mCerrar .nota{font-size:11.5px;color:var(--txt2);margin-top:10px;line-height:1.35;padding:3px 5px;margin-left:-5px;margin-right:-5px;border-radius:8px}
 #mCerrar .mf{display:flex;justify-content:flex-end;gap:9px;padding:14px 20px;border-top:1px solid var(--linea)}
@@ -84,6 +92,7 @@
 .alerta svg{position:absolute;left:18px;top:50%;margin-top:-13px;width:26px;height:26px;fill:none;stroke:#1a9d5a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #mOk .of{display:flex;justify-content:flex-end;padding:13px 18px;border-top:1px solid #edf4fa}
 #mOk .of .btn{padding:10px 22px;font-size:14px}
+#barra .acc .btn{padding-left:9px;padding-right:10px;font-size:11.5px}
 </style>
 </head>
 <body data-anim="caja">
@@ -117,12 +126,13 @@
 
           <div class="card estado" id="barra">
             <div class="pt"></div>
-            <div><b>Caja abierta</b><small>Abierta por admin</small><small>04/11/2026 - 06:32 hs</small></div>
-            <div class="acc">
+            <div><b style="color:#15803d;white-space:nowrap">Tu caja (admin)</b><small style="white-space:nowrap">Caja por perfil · 06:32 hs</small></div>
+            <div class="acc" style="gap:6px">
               <div class="btn"><svg class="ico" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Historial</div>
               <div class="btn verde"><svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Agregar saldo</div>
               <div class="btn amar"><svg class="ico" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>Registrar salida</div>
               <div class="btn rojo" id="bCerrar"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Cerrar caja (retirar)</div>
+              <div class="btn" style="background:#1F409C;border-color:#1F409C;color:#fff"><svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Caja general</div>
             </div>
           </div>
 
@@ -174,12 +184,11 @@
       <div class="modal" id="mCerrar">
         <div class="mh"><h3>Cerrar caja (retirar)</h3><span class="x">✕</span></div>
         <div class="cb">
-          <div class="rr"><span>Efectivo en la caja</span><b>$ 180.320,00</b></div>
-          <div class="lb">¿Cuánto retirás?</div>
-          <div class="inp" id="inp">0</div>
-          <div class="sep"></div>
-          <div id="qBox"><div class="rr"><span>Queda en la caja</span><b id="queda">$ 180.320,00</b></div></div>
-          <div class="nota" id="notaC">El cierre solo resta lo que retirás. La caja sigue abierta con el saldo restante.</div>
+          <div class="cz-ban"><span class="cz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><div><b>Cerrar caja</b><small>Contá el efectivo y anotá cuánto retirás.</small></div></div>
+          <div class="cz-2"><div class="cz-k"><small>Efectivo en la caja</small><b>$ 180.320,00</b></div><div class="cz-k" id="qBox"><small>Queda en la caja</small><b id="queda">$ 180.320,00</b></div></div>
+          <div class="cz-lb">¿CUÁNTO RETIRÁS?</div>
+          <div class="inp" id="inpW"><span class="cz-ps">$</span><span id="inp">0</span></div>
+          <div class="nota" id="notaC">ⓘ El cierre solo resta lo que retirás. La caja sigue abierta con lo que queda.</div>
         </div>
         <div class="mf"><div class="btn">Cancelar</div><div class="btn" id="bRetirar">Retirar</div></div>
       </div>
@@ -285,9 +294,9 @@ function ESCENA(t) {
   S($("velo"), Math.max(m, m2));
   const tec = "130320", esc = t < 13100 ? "" : tipeo(tec, t, 13100, 14000);
   $("inp").textContent = (esc || (t < 13100 ? "0" : "")) + caret(t, 12950, 14300);
-  $("inp").classList.toggle("foco", t > 12900 && t < 16300);
+  $("inpW").classList.toggle("foco", t > 12900 && t < 16300);
   $("queda").textContent = pesos(180320 - (+esc || 0));
-  $("qBox").style.background = `rgba(220,252,231,${p(t, 14000, 14300) * (1 - p(t, 16100, 16350))})`;
+  $("qBox").style.boxShadow = `0 0 0 3px rgba(34,160,74,${.45 * p(t, 14000, 14300) * (1 - p(t, 16100, 16350))})`;
   $("notaC").style.background = `rgba(219,234,254,${p(t, 14900, 15200) * (1 - p(t, 16100, 16350))})`;
 
   // Cierre

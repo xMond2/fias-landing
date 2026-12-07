@@ -115,7 +115,7 @@ table.pr .in{height:30px;border:1px solid var(--linea);border-radius:9px;backgro
             <div class="card" id="cFalta"><div class="ci r"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="bd">−</span></div><div><small>Productos faltantes</small><b id="falta">2</b><em style="color:#e53e3e">Sin stock</em></div></div>
             <div class="card"><div class="ci a"><svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="bd a">!</span></div><div><small>Productos fallados</small><b>0</b><em style="color:#c07c12">Apartados</em></div></div>
             <div class="card acc" id="cAgregar"><div class="ci b"><svg viewBox="0 0 24 24" style="stroke-width:2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div><b>Agregar nuevo</b><small>Nuevo producto</small></div></div>
-            <div class="card acc"><div class="ci"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><div><b>Subir lista de precios</b><small>Actualizar precios</small></div></div>
+            <div class="card acc"><div class="ci"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div><div><b>Listas de precios</b><small>Subir, recargar y exportar</small></div></div>
             <div class="card acc"><div class="ci"><svg viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></div><div><b>Imprimir etiquetas</b><small>Precios de góndola</small></div></div>
           </div>
 
@@ -177,20 +177,21 @@ table.pr .in{height:30px;border:1px solid var(--linea);border-radius:9px;backgro
             <table class="pr">
               <thead><tr><th style="width:30px"></th><th>Nombre de la lista</th><th style="width:96px">Margen %</th><th style="width:124px">Precio $</th><th style="width:186px"></th></tr></thead>
               <tbody>
-                <tr><td class="ln">1</td><td><div class="in">Precio 1</div></td><td><div class="in" id="vM1">0.00</div></td><td><div class="in" id="vP1">0.00</div></td><td><span class="pe rp">↻ Precio</span><span class="pe rm">↻ Margen</span></td></tr>
-                <tr><td class="ln">2</td><td><div class="in">Precio 2</div></td><td><div class="in" id="vM2">0.00</div></td><td><div class="in" id="vP2">0.00</div></td><td><span class="pe rp">↻ Precio</span><span class="pe rm">↻ Margen</span></td></tr>
-                <tr><td class="ln">3</td><td><div class="in">Precio 3</div></td><td><div class="in" id="vM3">0.00</div></td><td><div class="in" id="vP3">0.00</div></td><td><span class="pe rp">↻ Precio</span><span class="pe rm">↻ Margen</span></td></tr>
+                <tr><td class="ln">1</td><td><div class="in">Precio 1</div></td><td><div class="in" id="vM1">0.00</div></td><td><div class="in" id="vP1">0.00</div></td><td></td></tr>
+                <tr><td class="ln">2</td><td><div class="in">Precio 2</div></td><td><div class="in" id="vM2">0.00</div></td><td><div class="in" id="vP2">0.00</div></td><td></td></tr>
+                <tr><td class="ln">3</td><td><div class="in">Precio 3</div></td><td><div class="in" id="vM3">0.00</div></td><td><div class="in" id="vP3">0.00</div></td><td></td></tr>
               </tbody>
             </table>
           </div>
           <div class="sec"><h4>STOCK</h4>
-            <div class="g" style="grid-template-columns:repeat(4,118px)">
+            <div class="g" style="grid-template-columns:repeat(5,104px)">
               <div class="campo"><label>STOCK GLOBAL</label><div class="in" id="vG">0</div></div>
               <div class="campo"><label>STOCK REAL</label><div class="in" id="vR">0</div></div>
               <div class="campo"><label>STOCK FIADO</label><div class="in" id="vF">0</div></div>
+              <div class="campo"><label>STOCK P/RETIRAR</label><div class="in">0</div></div>
               <div class="campo"><label>STOCK MÍNIMO</label><div class="in" id="vMin">0</div></div>
             </div>
-            <div class="hist" id="vHist"><span class="gh" id="bHist">📋 Historial de precios</span><span class="gh">⚠️ Mercadería fallada</span><span class="gh">📊 Historial de stock</span></div>
+            <div class="hist" id="vHist"><span class="gh" id="bHist">📋 Historial de precios</span><span class="gh">⚠️ Ver mercadería fallada y rota</span><span class="gh">📊 Historial de stock</span></div>
           </div>
           <div class="sec"><div class="vh"><h4>VENCIMIENTO</h4><div><span class="vbt">Habilitar</span><span class="gh">Detalles</span></div></div>
             <div id="vBox">
@@ -213,7 +214,7 @@ table.pr .in{height:30px;border:1px solid var(--linea);border-radius:9px;backgro
   <div class="portada" id="portada">
     <div class="t-kick" id="pk"><span class="n">#3</span>Productos</div>
     <div class="t-h" id="ph">Tu catálogo,</div>
-    <div class="t-s" id="ps">con los tres stocks.</div>
+    <div class="t-s" id="ps">con todo tu stock.</div>
   </div>
   <div class="cierre" id="cierre">
     <div class="marca" id="cm"><svg width="58" height="58" viewBox="0 0 64 64"><path d="M32 6 56 19v26L32 58 8 45V19z" fill="url(#cb)"/><path d="M32 6 56 19 32 32 8 19z" fill="#5b86e0" opacity=".55"/><path d="M19 31l10 10 22-24" fill="none" stroke="url(#cv)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="text-align:left"><b>FIAS®</b><i>SISTEMA DE GESTIÓN</i></div></div>
@@ -261,7 +262,7 @@ const SUBS = [
   [12100, 13300, "El stock real <em>se actualiza solo</em>"],
   [13400, 14450, "Vencimientos, <em>si los usás</em>"],
   [14900, 16300, "Y ya aparece en la lista"],
-  [16500, 19800, "Tres stocks: el global, el real y el <em>fiado</em>"],
+  [16500, 19800, "El stock global, el real y el <em>fiado</em>"],
   [20500, 22800, "Y cada cambio queda <em>en el historial</em>"],
 ];
 const COSTO = 8400, M = [["45", 10450, 10650], ["30", 10850, 11050], ["25", 11250, 11450]];
