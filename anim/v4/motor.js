@@ -70,7 +70,11 @@ function subtitulos(t) {
 }
 function dibujar(T) {
   const t = CAPA.mapa(T);
-  fondo(T); camara(t); ESCENA(t); subtitulos(t); CAPA.dibujar(T);
+  /* 18/12/2026: las luces y el grano ya no se mueven en cada cuadro. Moverlos obligaba al navegador a
+     recomponer todo el escenario (desenfoque + mezcla) y la animación caía a ~20 cuadros por segundo en
+     una Mac de 120 Hz; quietos se ven igual y va a más de 70. Solo se mueven en los cuadros fijos (?t=). */
+  if (fijo) fondo(T);
+  camara(t); ESCENA(t); subtitulos(t); CAPA.dibujar(T);
   const [x, y] = cursor(t), vis = p(t, VIS[0], VIS[0] + 200) * (1 - p(t, VIS[1], VIS[1] + 300));
   let esc = 1, pul = 0, pk = 0;
   for (const c of CLICS) { const q = p(t, c, c + 450); if (q > 0 && q < 1) { pul = 1 - q; pk = q; esc = .82 + .18 * p(t, c + 60, c + 200); } }
@@ -94,6 +98,6 @@ addEventListener("message", e => {
   if (e.data.fias === "play") corriendo = true;
   if (e.data.fias === "vel") vel = velOk(e.data.v);
 });
-const arrancar = () => { CAPA.armar(); medir(); dibujar(fijo ? +fijo : quieto ? CAPA.foto(FOTO) : 0); ult = performance.now(); requestAnimationFrame(loop); };
+const arrancar = () => { CAPA.armar(); medir(); fondo(0); dibujar(fijo ? +fijo : quieto ? CAPA.foto(FOTO) : 0); ult = performance.now(); requestAnimationFrame(loop); };
 addEventListener("load", () => (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(arrancar));
 })();

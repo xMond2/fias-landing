@@ -221,3 +221,12 @@ html,body{background:#6fb1f8}
   .fx-grano{display:none!important}
   #cam,.win,.f-ln>span,#lista{will-change:auto!important}
 }
+
+/* 18/12/2026 — Rendimiento en la compu (medido en Chrome real, Mac de 120 Hz: una sola animación
+   corría a ~30 cuadros por segundo). Tres cosas la frenaban y casi no se ven:
+   · las luces tenían capa propia (will-change) además del desenfoque: ya no se mueven (motor.js), no la necesitan;
+   · el grano (4 % de opacidad, con mezcla sobre todo el escenario) obligaba a recomponer todo en cada cuadro;
+   · el velo de las ventanas desenfocaba 2 px todo lo de atrás (ver ventas.html y fiados.html).
+   Con esto el promedio pasa de ~31 a ~76 cuadros por segundo. */
+.fx-luz{will-change:auto}
+.fx-grano{display:none}
