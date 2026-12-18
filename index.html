@@ -870,7 +870,23 @@ h1{font-size:clamp(2.2rem,4.6vw,3.5rem)!important}
   function viva(f){var s=f.getAttribute('src');return !!s&&s!=='about:blank';}
   function cargar(f){if(!viva(f))f.setAttribute('src',f.getAttribute('data-src'));}
   function soltar(f){if(viva(f))f.setAttribute('src','about:blank');}
-  function avisar(f){try{var w=f.contentWindow;if(w&&viva(f))w.postMessage({fias:(f._vis&&!enGrande)?'play':'pause'},'*');}catch(e){}}
+  /* 18/12/2026 (bajaban los cuadros con dos o más a la vista): corre UNA sola, la visible más cercana
+     al centro de la pantalla. Las demás quedan en pausa donde estaban y siguen cuando les toca. */
+  var activa=null;
+  function avisar(f){try{var w=f.contentWindow;if(w&&viva(f))w.postMessage({fias:(f===activa&&f._vis&&!enGrande)?'play':'pause'},'*');}catch(e){}}
+  function distancia(f){var r=f.getBoundingClientRect();return Math.abs(r.top+r.height/2-window.innerHeight/2);}
+  function elegir(){
+    var mejor=null,dm=1e9;
+    fr.forEach(function(f){if(!f._vis)return;var d=distancia(f);if(d<dm){dm=d;mejor=f;}});
+    /* margen de 40 px a favor de la que ya corre, para que no salten de una a otra cuando están parejas */
+    if(activa&&activa._vis&&mejor!==activa&&distancia(activa)-dm<40)mejor=activa;
+    if(mejor===activa)return;
+    var antes=activa;activa=mejor;
+    if(antes)avisar(antes);
+    if(activa)avisar(activa);
+  }
+  var pedido=false;
+  function revisar(){if(pedido)return;pedido=true;requestAnimationFrame(function(){pedido=false;elegir();});}
 
   /* ── Pantalla completa + velocidad ── */
   var ov=null,ovF=null,ovCaja=null,ovVel=1,BARRA=52;
@@ -929,14 +945,18 @@ h1{font-size:clamp(2.2rem,4.6vw,3.5rem)!important}
     fr.forEach(avisar);                                  // las de la página siguen como estaban, a su velocidad de siempre
   }
   fr.forEach(function(f){f.addEventListener('load',function(){avisar(f);});});
-  if(!('IntersectionObserver' in window)){fr.forEach(function(f){f._vis=true;cargar(f);});return;}
+  if(!('IntersectionObserver' in window)){   // navegadores viejos: todas cargadas, y corre la más cercana al centro
+    fr.forEach(function(f){f._vis=true;cargar(f);});elegir();
+    window.addEventListener('scroll',revisar,{passive:true});window.addEventListener('resize',revisar);return;}
   var ioCarga=new IntersectionObserver(function(es){es.forEach(function(e){
     if(e.isIntersecting)cargar(e.target);else soltar(e.target);
   });},{rootMargin:'350px 0px'});
   var ioPlay=new IntersectionObserver(function(es){es.forEach(function(e){
-    e.target._vis=e.isIntersecting;avisar(e.target);
-  });},{threshold:.35});
+    e.target._vis=e.isIntersecting;
+  });elegir();fr.forEach(avisar);},{threshold:.35});
   fr.forEach(function(f){ioCarga.observe(f);ioPlay.observe(f);});
+  window.addEventListener('scroll',revisar,{passive:true});
+  window.addEventListener('resize',revisar);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4d0acc52b0e4b7786b9c90cdabd0512"}'></script><!-- End Cloudflare Web Analytics -->
