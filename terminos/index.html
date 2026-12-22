@@ -102,6 +102,7 @@
   .legal .fecha{color:var(--muted);font-size:.88rem;margin-bottom:2rem}
   .legal h2{font-size:1.05rem;font-weight:800;color:var(--navy);margin:1.9rem 0 .45rem;letter-spacing:-.01em}
   .legal p{color:var(--slate);font-size:.95rem;line-height:1.75}
+  .legal p+p{margin-top:.6rem}
   .legal .intro{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.4rem;margin-bottom:.6rem}
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;900&display=swap" rel="stylesheet">
@@ -137,7 +138,7 @@
 <div class="hero-curva"></div>
 
 <div class="legal">
-  <div class="fecha">Versión 1.0 — Julio 2026 · FIAS® · fias.com.ar</div>
+  <div class="fecha">Versión 1.2 — Diciembre 2026 · FIAS® · fias.com.ar</div>
   <div class="intro"><p>Al instalar, activar o utilizar el software FIAS Logistic o FIAS Cliente (el "Software"),
   usted (el "Cliente") acepta estos Términos y Condiciones. Si no está de acuerdo, no instale ni utilice el
   Software. Estos mismos términos se muestran y aceptan durante la instalación del programa.</p></div>
@@ -147,14 +148,21 @@
   <p>Cada licencia habilita el uso del Software en UN (1) equipo, identificado técnicamente por el sistema de activación. La licencia es intransferible. Está prohibido sublicenciar, alquilar, prestar o revender la licencia o el Software.</p>
   <h2>3. Prohibiciones</h2>
   <p>Queda prohibido realizar ingeniería inversa, descompilar, desensamblar, copiar, modificar o crear obras derivadas del Software, así como quitar o alterar avisos de marca o propiedad.</p>
-  <h2>4. Planes: programa base y servicios de suscripción</h2>
-  <p>El programa base se adquiere por pago único y funciona de manera local de forma indefinida. Los servicios de suscripción (funciones de inteligencia artificial, copias de seguridad en la nube, agente automático y servicios conexos) son prestaciones separadas y opcionales. Si la suscripción finaliza o se suspende, el programa base continúa funcionando; solo se desactivan los servicios de suscripción.</p>
+  <h2>4. Planes</h2>
+  <p>4.1. El programa base puede contratarse por pago único (licencia de uso por tiempo indeterminado) o por abono mensual.</p>
+  <p>4.2. Los planes Automatizado y Agente son suscripciones mensuales que incluyen el uso del programa y suman las funciones de inteligencia artificial, las copias de seguridad en la nube, el agente automático y los servicios conexos.</p>
+  <p>4.3. Quien adquirió el programa base por pago único y además contrata una suscripción conserva el programa base aunque la suscripción finalice o se suspenda; en ese caso solo se desactivan los servicios de la suscripción.</p>
   <h2>5. Dependencia de proveedores externos</h2>
   <p>Los servicios de inteligencia artificial dependen de proveedores externos (Anthropic u otros). Si el proveedor modifica precios o condiciones, o discontinúa el servicio, FIAS podrá ajustar precios, sustituir el proveedor, o modificar o suspender las funciones de IA, notificando con la mayor antelación posible, sin que ello genere derecho a indemnización, únicamente al reintegro proporcional del período pagado no gozado.</p>
   <h2>6. Precios y ajustes</h2>
-  <p>Los cambios de precio de los servicios de suscripción se notificarán con TREINTA (30) días de preaviso; el Cliente puede optar por no renovar. Los precios pueden expresarse en dólares estadounidenses o en pesos argentinos. Los precios en pesos se actualizan semestralmente, con relación al dólar; los precios en dólares se ajustan por inflación anualmente.</p>
+  <p>Cada plan tiene un precio de referencia en dólares estadounidenses. El precio en pesos resulta de multiplicarlo por el tipo de cambio oficial vendedor del Banco de la Nación Argentina (BNA).</p>
+  <p>a) El 1.º de julio, si el tipo de cambio BNA es mayor que el usado en el último ajuste, el precio en pesos se recalcula; si es igual o menor, se mantiene.</p>
+  <p>b) El 1.º de enero, el precio en pesos pasa a ser el mayor entre: (i) el precio de referencia en dólares por el tipo de cambio BNA vigente, y (ii) el precio en pesos del 1.º de enero anterior actualizado por la variación anual del IPC (INDEC). Luego el precio de referencia en dólares se redefine dividiendo el nuevo precio por ese tipo de cambio. Las dos variaciones nunca se suman.</p>
+  <p>c) Todo cambio de precio se notifica con TREINTA (30) días de preaviso; el Cliente puede optar por no renovar.</p>
+  <p>d) Pueden existir condiciones especiales para clientes de estudios asociados u otros convenios de FIAS, que se informan por escrito al Cliente.</p>
+  <p>e) Precio congelado de lanzamiento. Los precios vigentes en diciembre de 2026 se mantienen sin cambios hasta el 30 de junio de 2027: no se aplicará el ajuste del 1.º de enero de 2027. El primer ajuste posible será el del 1.º de julio de 2027, con el preaviso del inciso c).</p>
   <h2>7. Cupo de uso justo</h2>
-  <p>Los planes con servicios de IA incluyen un cupo de operaciones diarias según el plan contratado. Alcanzado el límite, el servicio se pausa hasta el día siguiente o puede ofrecerse una mejora de plan.</p>
+  <p>Los planes con servicios de IA incluyen un cupo semanal de operaciones según el plan contratado, que se reinicia cada lunes. Alcanzado el límite, el servicio se pausa hasta el reinicio o puede contratarse una recarga o una mejora de plan.</p>
   <h2>8. Disponibilidad</h2>
   <p>Los servicios de suscripción se prestan con criterio de mejor esfuerzo, sin garantía de disponibilidad total, por depender de servicios de terceros (proveedores de IA, infraestructura en la nube, mensajería) y de la conexión a internet del Cliente.</p>
   <h2>9. Limitación de responsabilidad</h2>
@@ -163,14 +171,22 @@
   <p>Los datos cargados en el Software pertenecen al Cliente y residen en su propio equipo. Las copias de seguridad en la nube se almacenan cifradas. Para las funciones de IA, fragmentos de datos (productos, ventas consultadas, imágenes de boletas) se procesan a través de proveedores de IA; el Cliente lo acepta al activar dichas funciones. El Cliente es responsable de la custodia de sus contraseñas y de la administración de su lista de contactos autorizados.</p>
   <h2>11. Obligaciones fiscales</h2>
   <p>La configuración y el uso de la facturación electrónica (ARCA) son responsabilidad del Cliente. El Software es una herramienta; el cumplimiento fiscal corresponde al Cliente.</p>
-  <h2>12. Suspensión por falta de pago</h2>
-  <p>La falta de pago de la suscripción suspende los servicios de IA, nube y actualizaciones. El programa base continúa funcionando.</p>
+  <h2>12. Falta de pago</h2>
+  <p>12.1. En los planes por abono mensual (Base, Automatizado y Agente), la falta de pago produce la suspensión total del servicio: el programa, las funciones de inteligencia artificial, las copias en la nube, el agente, las actualizaciones y el soporte.</p>
+  <p>12.2. El servicio se restablece al regularizar el pago.</p>
+  <p>12.3. Los datos del Cliente permanecen en su computadora. Durante la suspensión el Cliente puede solicitar una copia de sus datos.</p>
+  <p>12.4. La licencia de pago único del programa base no se ve afectada por la falta de pago de una suscripción adicional: en ese caso se suspenden únicamente los servicios de esa suscripción.</p>
   <h2>13. Terminación por incumplimiento</h2>
   <p>El incumplimiento grave de estos términos (en particular piratería, copia o reventa) faculta al LICENCIANTE a revocar la licencia.</p>
   <h2>14. Actualizaciones</h2>
-  <p>El LICENCIANTE puede modificar, agregar o quitar funciones mediante actualizaciones. Las mejoras no generan derecho a conservar configuraciones o funcionamientos anteriores.</p>
+  <p>Las actualizaciones están incluidas en todos los planes, sin costo adicional, mientras la licencia esté vigente. El LICENCIANTE puede modificar, agregar o quitar funciones mediante actualizaciones. Las mejoras no generan derecho a conservar configuraciones o funcionamientos anteriores.</p>
   <h2>15. Soporte</h2>
-  <p>El soporte se brinda por WhatsApp en horario comercial, sin plazo de respuesta garantizado.</p>
+  <p>15.1. Todos los planes incluyen soporte sin costo adicional: el programa base (por abono o por pago único) y las suscripciones Automatizado y Agente.</p>
+  <p>15.2. El soporte se mantiene mientras el Cliente tenga una licencia vigente y al día, y el LICENCIANTE continúe comercializando o manteniendo FIAS. En la licencia de pago único, el soporte no vence mientras FIAS exista.</p>
+  <p>15.3. Se brinda por WhatsApp, en horario comercial, y comprende la instalación, el uso del programa, la resolución de errores y la orientación sobre sus funciones. No tiene plazo de respuesta garantizado.</p>
+  <p>15.4. No comprende: reparación o configuración de equipos, redes, impresoras u otros programas del Cliente; asesoramiento contable, impositivo o legal; ni desarrollos a medida.</p>
+  <p>15.5. Si el LICENCIANTE decidiera discontinuar FIAS, lo comunicará con al menos seis (6) meses de anticipación. El programa base ya instalado por pago único seguirá funcionando y el Cliente podrá exportar sus datos.</p>
+  <p>15.6. Las sugerencias de mejora del Cliente son bienvenidas y pueden incorporarse en versiones futuras, sin que ello genere una obligación de desarrollarlas ni un plazo.</p>
   <h2>16. Ley aplicable y jurisdicción</h2>
   <p>Este contrato se rige por las leyes de la República Argentina. Toda controversia se someterá a los tribunales ordinarios del domicilio del LICENCIANTE. La relación es entre comerciantes (B2B).</p>
   <h2>17. Aceptación</h2>
