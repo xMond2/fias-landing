@@ -751,9 +751,9 @@ h1{font-size:clamp(2.2rem,4.6vw,3.5rem)!important}
 /* 11/11/2026 (Theo: «la parte de abajo quedó muy sobria»): cierre con el azul cuadriculado y las tareas que hace FIAS */
 .s-fin{background:linear-gradient(115deg,#3d7ff0 0%,#4f8ff5 48%,#6fb1f8 100%);color:#fff;padding:104px 0;position:relative;overflow:hidden}
 .s-fin::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(120% 100% at 30% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(120% 100% at 30% 50%,#000 30%,transparent 85%)}
-.s-fin .s-luz{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;will-change:transform}
-.s-fin .s-luz.a{width:520px;height:520px;right:-140px;top:-200px;background:#fff;opacity:.34;animation:sLuzA 16s ease-in-out infinite alternate}
-.s-fin .s-luz.b{width:420px;height:420px;left:-160px;bottom:-220px;background:#a9dcff;opacity:.38;animation:sLuzB 19s ease-in-out infinite alternate}
+.s-fin .s-luz{position:absolute;border-radius:50%;pointer-events:none}
+.s-fin .s-luz.a{width:760px;height:760px;right:-260px;top:-320px;background:radial-gradient(closest-side,rgba(255,255,255,.38),rgba(255,255,255,.16) 55%,transparent)}
+.s-fin .s-luz.b{width:640px;height:640px;left:-270px;bottom:-330px;background:radial-gradient(closest-side,rgba(169,220,255,.42),rgba(169,220,255,.18) 55%,transparent)}
 @keyframes sLuzA{to{transform:translate(-70px,50px)}}
 @keyframes sLuzB{to{transform:translate(80px,-40px)}}
 .s-fin .s-w{position:relative;z-index:1}
@@ -769,9 +769,10 @@ h1{font-size:clamp(2.2rem,4.6vw,3.5rem)!important}
 .s-fin-ok li::before{content:"";width:18px;height:18px;border-radius:50%;background:#5CB848 center/10px no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2 6.4l2.6 2.6L10 3.6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
 /* las tareas que FIAS hace solo: tarjetas que flotan y se van tildando */
 .s-hecho{position:relative;height:330px}
-.s-hecho div{position:absolute;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.96);color:var(--s-navy);border-radius:18px;padding:16px 20px 16px 16px;box-shadow:0 24px 50px -22px rgba(10,37,64,.55);font:700 16px Inter,sans-serif;white-space:nowrap;animation:sFlota 6s ease-in-out infinite}
+.s-hecho div{position:absolute;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.96);color:var(--s-navy);border-radius:18px;padding:16px 20px 16px 16px;box-shadow:0 24px 50px -22px rgba(10,37,64,.55);font:700 16px Inter,sans-serif;white-space:nowrap;animation:sFlota 6s ease-in-out infinite paused}
+.s-fin.s-vivo .s-hecho div,.s-fin.s-vivo .s-hecho div i{animation-play-state:running}
 .s-hecho div small{display:block;font:500 13px Inter,sans-serif;color:var(--s-muted);margin-top:2px}
-.s-hecho div i{flex:none;width:38px;height:38px;border-radius:50%;background:#5CB848 center/18px no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2 6.4l2.6 2.6L10 3.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");animation:sTilde 6s cubic-bezier(.2,.8,.2,1) infinite}
+.s-hecho div i{flex:none;width:38px;height:38px;border-radius:50%;background:#5CB848 center/18px no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M2 6.4l2.6 2.6L10 3.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");animation:sTilde 6s cubic-bezier(.2,.8,.2,1) infinite paused}
 .s-hecho div:nth-child(1){left:0;top:6px}
 .s-hecho div:nth-child(2){right:0;top:88px;animation-delay:-1.5s}.s-hecho div:nth-child(2) i{animation-delay:.6s}
 .s-hecho div:nth-child(3){left:26px;top:172px;animation-delay:-3s}.s-hecho div:nth-child(3) i{animation-delay:1.2s}
@@ -1137,5 +1138,6 @@ f.addEventListener('wheel',function(){quieto=performance.now()+1500;},{passive:t
 t.addEventListener('focusin',function(){foco=true;});t.addEventListener('focusout',function(){foco=false;});
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){enVista=e[0].isIntersecting;},{threshold:.25}).observe(f);}else{enVista=true;}
 if(!calma)requestAnimationFrame(function(a){ult=a;requestAnimationFrame(paso);});})();</script>
+<script>/* el cierre se anima solo mientras está en pantalla */(function(){var f=document.querySelector('.s-fin');if(!f)return;if(!('IntersectionObserver' in window)){f.classList.add('s-vivo');return}new IntersectionObserver(function(e){f.classList.toggle('s-vivo',e[0].isIntersecting)},{rootMargin:'80px'}).observe(f)})();</script>
 </body>
 </html>
