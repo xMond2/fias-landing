@@ -32,7 +32,7 @@ const ESC = {
   recorrido: { FIN: 24600, chip: "Tutoriales", OX: 770, OY: 440, st: 90,
     t: ["FIAS te enseña", "a usar FIAS."], f: ["Aprendés usándolo.", "En tu propio programa."],
     p: E => { const r = []; for (let n = 5; n >= 0; n--) r.push({ c: [0, -n, 0, 1.5, 1, .34 + n * .34], pal: "caja", o: n, tin: n === 0 ? { pal: "verde", at: 2500 } : null }); r.push({ c: [.42, .1, .34, .66, .66, .66], pal: "azul", o: 7, mv: { to: [72, -70], at: 1900, dur: 600, arc: 70 } }); return r; },
-    et: [["g", "25 tutoriales", "adentro del programa", 790, 96, 1900], ["r", "1 de 25 hechos", "anota lo que ya aprendiste", 690, 612, 2600], ["f", "Etiquetas de góndola", "uno de los 25, en 4 pasos", 1010, 612, 2900]] },
+    et: [["g", "37 tutoriales", "adentro del programa", 790, 96, 1900], ["r", "1 de 37 hechos", "anota lo que ya aprendiste", 690, 612, 2600], ["f", "Etiquetas de góndola", "uno de los 37, en 4 pasos", 1010, 612, 2900]] },
   ventas: { FIN: 19700, chip: "Ventas", OX: 866, OY: 232, st: 70,
     t: ["Vendés", "sin soltar", "el teclado."], f: ["Cobrás con el teclado.", "Y seguís atendiendo."],
     p: E => { const r = [{ c: [0, 0, 0, 5.2, 2.5, .2], pal: "azul", o: 0 }], tecla = (i, j, w, s, x = {}) => { const c = [i, j, .2, w, .9, .3]; r.push(Object.assign({ c, pal: "tecla", o: r.length, de: sobreTapa(E, i + w / 2 - .05, j + .45, .5, `<g transform="scale(.82)">${txt(0, 6, s, 24, "#0a2540")}</g>`) }, x)); };

@@ -7,7 +7,7 @@
 <title>Animación: los tutoriales de FIAS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;900&family=Manrope:wght@700;800&family=Inter:wght@400;600;700;800;900&display=swap">
-<link rel="stylesheet" href="estilo.css?r=20261218">
+<link rel="stylesheet" href="estilo.css?r=20261222">
 <style>
 .main{position:relative}
 .vista{position:absolute;left:24px;right:24px;top:20px;bottom:12px;opacity:0;visibility:hidden}
@@ -272,25 +272,33 @@ table.pr th:last-child,table.pr td:last-child{border-right:none}
   <div class="fx-grano"></div><div class="fx-vin"></div>
 </div></div>
 
-<script src="motor.js?r=20261218"></script><script src="escenas.js?r=20261218"></script>
+<script src="motor.js?r=20261222"></script><script src="escenas.js?r=20261222"></script>
 <script>
-// Los 25 tutoriales, en el orden de la lista (fias_tours.js): [rama, título, descripción, pasos, minutos]
+// Los 37 tutoriales, en el orden de la lista (fias_tours.js): [rama, título, descripción, pasos, minutos]
 const TUT = [
   ["Primeros pasos", "Conocé FIAS", "Un recorrido por el menú: para qué sirve cada sección.", 12, 2],
   ["Punto de venta", "Tu primera venta", "Vender, ver el comprobante y seguirle el rastro: Comprobantes, stock del producto y caja.", 31, 6],
   ["Punto de venta", "Vender con el teclado", "Los atajos: cargar, buscar, cobrar y moverte por las ventanas sin el mouse.", 10, 3],
   ["Punto de venta", "Pago mixto", "Cobrar una parte en efectivo y otra por transferencia, y dónde se ve cada parte.", 19, 4],
+  ["Punto de venta", "Cobrar con varios cheques", "Una venta pagada con dos cheques y cómo entra cada uno a la cartera de Finanzas.", 14, 4],
   ["Punto de venta", "Devolución en el mostrador", "Marcar un producto como devuelto, devolver la plata y ver cómo vuelve el stock.", 26, 4],
   ["Punto de venta", "Presupuesto", "Armar un presupuesto para un cliente: no toca el stock ni la caja.", 8, 2],
+  ["Punto de venta", "Mercadería para retirar", "Cuando el cliente paga y dice «después lo paso a buscar»: cómo se marca, dónde queda y cómo se entrega.", 7, 3],
   ["Fiados", "Tu primer fiado", "Fiar a un cliente y ver su cuenta, el stock fiado del producto y el comprobante en Comprobantes.", 34, 6],
   ["Fiados", "Cobrar una entrega y dar de baja", "Registrar un pago a cuenta, el saldo a favor, dar de baja productos y dónde queda cada cosa.", 21, 6],
   ["Fiados", "Morosidad y herramientas de la cuenta", "Cuándo un cliente es moroso, recargos, baja automática, resumen, actualizar precios y recarga manual.", 11, 5],
   ["Productos", "La ficha del producto", "Cada parte de la ficha: códigos, precios y márgenes, stock, historial de precios, mercadería fallada, historial de stock y vencimientos.", 26, 7],
+  ["Productos", "Cambiar el stock a mano", "Escribir el stock real, elegir por qué cambia (las etiquetas cambian si sube o baja) y dónde queda anotado.", 15, 4],
+  ["Productos", "Compra sin boleta", "Sumar stock que compraste sin boleta: cuánto pagaste, cómo se paga y dónde queda la compra.", 17, 4],
+  ["Productos", "Mercadería fallada y rota", "Sacar del stock lo fallado, roto o vencido, verlo aparte y marcar «Ya la devolví».", 14, 5],
   ["Productos", "Dar de alta un producto", "Crear un producto nuevo: código, nombre, costo, margen y precio, stock.", 10, 4],
   ["Productos", "Etiquetas de góndola", "Imprimir etiquetas con el precio de los productos.", 4, 2],
   ["Productos", "Listas de precios", "Subir la lista de un proveedor, márgenes por proveedor, recarga manual y reglas.", 8, 3],
   ["Productos", "Faltantes y pedidos de compra", "Ver lo que falta, armar el pedido al proveedor y dónde queda.", 6, 3],
   ["Boletas de compra", "Boletas de compra", "Cargar una compra (a mano o con IA): suma stock, actualiza costos y queda para el IVA.", 7, 3],
+  ["Boletas de compra", "Devolución de compra", "Devolverle mercadería al proveedor: de qué boletas sale y cómo vuelve la plata.", 15, 4],
+  ["Boletas de compra", "Notas de crédito", "Las notas de crédito de los proveedores: dónde quedan pendientes y cómo se descuentan al cargar una boleta.", 9, 3],
+  ["Boletas de compra", "Pago mixto de una boleta", "Pagar una boleta con una parte en efectivo, otra por banco, cheques, y dejar el resto a plazo.", 9, 3],
   ["Comprobantes", "Comprobantes", "Qué hay en cada una de las 11 categorías, los filtros, el buscador y cómo reimprimir.", 17, 5],
   ["Caja", "Cierre de caja", "El efectivo que tiene que haber, saldo agregado, salidas, historial y el cierre.", 9, 4],
   ["Informes", "Informes: cómo leerlos", "Las dos maneras de mirar la plata (cobrado y devengado), los números del mes y cada sección.", 13, 4],
@@ -298,9 +306,13 @@ const TUT = [
   ["Informes", "Métricas", "El resultado del negocio: ventas, costo de lo vendido, utilidad, gastos, equilibrio, 12 meses y gastos.", 17, 7],
   ["Informes", "Rentabilidad por producto", "Ganancia bruta, pérdidas por roturas y vencidos, margen real y las listas de productos.", 11, 4],
   ["Informes", "IVA, Capital y Clientes", "El IVA de compras y ventas, cuánto vale tu stock y lo que te deben, y las estadísticas de clientes.", 10, 5],
+  ["Finanzas", "Finanzas: la plata real del negocio", "Cuánta plata hay, cuánto hay que pagar, cuánto queda libre, y dónde está cada peso.", 14, 5],
+  ["Finanzas", "Pagar a un proveedor", "Ver las boletas pendientes y registrar un pago con efectivo, banco, cheques de la cartera o un cheque propio (o todo junto).", 12, 5],
+  ["Finanzas", "Cartera de cheques", "Cómo entra un cheque, su ficha con el historial, depositarlo, dárselo a un proveedor y qué hacer si viene rechazado.", 14, 6],
+  ["Finanzas", "Gastos del negocio", "Cargar sueldos, alquiler, servicios e impuestos, con qué se pagaron, y cómo entran las salidas de caja.", 12, 3],
   ["Configuración", "Configuración", "Usuarios y permisos, proveedores, impresiones, backup, ARCA, Mercado Pago y ajustes de sistema.", 10, 3],
   ["Configuración", "Usuarios y permisos", "Crear usuarios, roles, qué puede hacer cada uno y el historial de cambios.", 9, 4],
-  ["Configuración", "Ajustes de sistema", "Cada ajuste: dólar, licencia, IA, redondeo, facturación, balanzas, multi-puesto, atajos, caja por perfil y agente.", 15, 5],
+  ["Configuración", "Ajustes de sistema", "Cada ajuste: dólar, licencia, IA, redondeo, facturación, balanzas, multi-puesto, atajos, costo por paquete, caja por perfil y agente.", 15, 5],
 ];
 const iE = TUT.findIndex(x => x[1] === "Etiquetas de góndola");
 let _r = "";
@@ -328,7 +340,7 @@ const CLICS = [T.aj, T.ver, T.emp, T.prod, T.eti, T.ent, T.can, T.term, T.cfg, T
 const VIS = [3300, 24500];
 const SUBS = [
   [3400, 5350, "Entrás por <em>Ajustes de sistema</em>"],
-  [5500, 7950, "<em>Más de 35 tutoriales</em>, en el programa"],
+  [5500, 7950, "<em>37 tutoriales</em>, en el programa"],
   [8200, 10000, "Oscurece todo y te marca <em>qué tocar</em>"],
   [10300, 12250, "Y avanza cuando <em>vos</em> lo hacés"],
   [12500, 16000, "Te explica <em>cada paso</em>, en la pantalla"],
